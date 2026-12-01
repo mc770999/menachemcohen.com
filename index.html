@@ -13,132 +13,166 @@
 <meta property="og:title" content="Menachem Cohen – Backend, Data & AI Engineer">
 <meta property="og:description" content="Data pipelines, geospatial backend platforms, full-stack apps and AI agent automation.">
 <meta property="og:url" content="https://menachemcohen.com/">
+<meta property="og:image" content="https://menachemcohen.com/photo.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d1d1f'/%3E%3Ctext x='32' y='41' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='600' letter-spacing='-1' text-anchor='middle' fill='%23fff'%3EMC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="margin" aria-hidden="true"><i></i></div>
 
 <header class="top">
   <div class="top-in">
     <a class="mark" href="#top" aria-label="Menachem Cohen, home">Menachem Cohen</a>
     <nav aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
+      <a href="resume.pdf" download>Resume</a>
+      <a href="#contact">Contact</a>
+      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <p class="eyebrow">Netanya, Israel</p>
-    <h1>Menachem Cohen</h1>
-    <p class="role">Backend, Data &amp; AI Engineer</p>
-    <p class="lede">Three years of data engineering in the IDF, building data pipelines, ingestion systems, geospatial backend platforms and full-stack applications.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:menachem.cohen.dev@gmail.com">Email</a>
-      <a class="btn" href="https://www.linkedin.com/in/menachem-cohen-b239b8315" rel="noopener">LinkedIn</a>
-      <a class="btn" href="resume.pdf" download>Download resume</a>
+    <div class="hero-in">
+      <img class="portrait" src="photo.jpg" width="800" height="800" alt="Menachem Cohen" loading="eager" fetchpriority="high">
+      <h1>Menachem Cohen</h1>
+      <p class="role">Backend, Data &amp; AI Engineer</p>
+      <p class="lede">Three years of data engineering in the IDF, building data pipelines, geospatial backend platforms and full-stack applications.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:menachem.cohen.dev@gmail.com">Email</a>
+        <a class="btn" href="resume.pdf" download>Resume</a>
+      </div>
+      <p class="loc">Netanya, Israel</p>
     </div>
   </section>
 
-  <section id="about" class="reveal" aria-labelledby="h-about">
-    <h2 id="h-about">About</h2>
-    <p class="prose">Backend &amp; Data Engineer experienced in stream processing (Kafka, NiFi), search (Elasticsearch) and microservices architecture over Kubernetes. I also build full-stack applications and multi-agent AI automation for my daily development.</p>
-  </section>
-
   <section id="experience" class="reveal" aria-labelledby="h-exp">
-    <h2 id="h-exp">Experience</h2>
-
+    <h2 id="h-exp">Experience<svg class="ul" viewBox="0 0 120 8" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5.5C26 2 52 7 80 4s30-1.500 38-.5"/></svg></h2>
     <article class="job">
-      <header>
-        <h3>Backend &amp; Data Engineer</h3>
-        <p class="meta">IDF (Unit 8200 School &amp; Unit 9900) · 2023 – 2027</p>
-      </header>
-      <ul>
-        <li>Designed and developed Python data pipelines and backend platforms for large-scale geospatial and intelligence data.</li>
-        <li>Built geospatial (GIS / ArcSDE) backend systems; designed APIs and microservices in Python/FastAPI over PostgreSQL, MongoDB and Oracle, with Kafka and Elasticsearch integration.</li>
-        <li>Built pipelines that ingest data with Kafka, Apache NiFi and Elasticsearch and process geographic data through a complex, multi-state workflow.</li>
-        <li>Deployed services on Kubernetes (OpenShift) and owned parts of the CI pipelines and Helm charts.</li>
-      </ul>
+      <p class="line"><span class="t">Backend &amp; Data Engineer</span><span class="c">IDF (Unit 8200 School &amp; Unit 9900)</span><span class="y">2023 – 2027</span></p>
+      <p class="d">Designed and developed Python data pipelines and backend platforms for large-scale geospatial and intelligence data.</p>
     </article>
-
     <article class="job">
-      <header>
-        <h3>Full Stack Developer</h3>
-        <p class="meta">Hola Eats (Freelance, alongside IDF service) · 2026</p>
-      </header>
-      <ul>
-        <li>Developed a SaaS platform for hotels and restaurants, built to handle data at scale.</li>
-        <li>Designed the Supabase (PostgreSQL) schema, authentication and role-based access.</li>
-        <li>Built the admin / owner dashboard, the customer menu and ordering flow, and serverless API routes with Next.js on Vercel Functions.</li>
-      </ul>
+      <p class="line"><span class="t">Full Stack Developer</span><span class="c">Hola Eats (Freelance)</span><span class="y">2026</span></p>
+      <p class="d">Developed a SaaS platform for hotels and restaurants, built to handle data at scale.</p>
     </article>
   </section>
 
   <section id="work" class="reveal" aria-labelledby="h-work">
-    <h2 id="h-work">Selected work</h2>
-    <div class="cards">
-      <article class="card">
-        <p class="meta">2026 · Claude Code, MCP, GitHub Actions</p>
-        <h3>AI Agent Automation</h3>
-        <p>A multi-agent system that routes each GitHub PR review to the right Claude Code agent to answer or fix.</p>
-        <ul>
-          <li><strong>Self-healing CI:</strong> agents detect failures, decide if a human is needed, and fix, re-push and report the rest.</li>
-          <li><strong>Context-aware routing:</strong> review comments and CI failures go back to the agent that wrote the code, because it has the best context.</li>
-          <li><strong>Security:</strong> agents run in an sbx Docker sandbox with only approved network paths open; secrets stay out of the model's context.</li>
-        </ul>
+    <h2 id="h-work">Selected work<svg class="ul" viewBox="0 0 120 8" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5.5C26 2 52 7 80 4s30-1.500 38-.5"/></svg></h2>
+    <div class="work">
+      <article>
+        <h3>AI Agent Automation <span class="y">2026</span></h3>
+        <p class="d">A multi-agent system that routes each GitHub PR review to the right Claude Code agent to answer or fix.</p>
+        <p class="tech">Claude Code, MCP, GitHub Actions</p>
       </article>
-      <article class="card">
-        <p class="meta">2026 · Next.js, React, TypeScript, Supabase, Vercel</p>
-        <h3>Hola Eats SaaS</h3>
-        <p>A SaaS platform for hotels and restaurants.</p>
-        <ul>
-          <li><strong>Real-time:</strong> WebSocket features for live orders and kitchen screens, with multiple users on the same pages, driven by state machines.</li>
-          <li><strong>Serverless:</strong> API routes with Next.js on Vercel Functions.</li>
-          <li><strong>Caching:</strong> Next.js caching for repetitive data, cutting database wait time.</li>
-        </ul>
+      <article>
+        <h3>Hola Eats SaaS <span class="y">2026</span></h3>
+        <p class="d">A SaaS platform for hotels and restaurants, with WebSocket features for live orders and kitchen screens.</p>
+        <p class="tech">Next.js, React, TypeScript, Supabase, Vercel</p>
       </article>
     </div>
   </section>
 
   <section id="skills" class="reveal" aria-labelledby="h-skills">
-    <h2 id="h-skills">Skills</h2>
+    <h2 id="h-skills">Skills<svg class="ul" viewBox="0 0 120 8" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5.5C26 2 52 7 80 4s30-1.500 38-.5"/></svg></h2>
     <dl class="skills">
       <div><dt>Languages</dt><dd>Python, TypeScript, SQL, C#, Node.js, HTML, CSS</dd></div>
-      <div><dt>Frameworks</dt><dd>FastAPI, React, Next.js, Tailwind CSS, Pydantic, asyncio, pandas, ASP.NET MVC</dd></div>
-      <div><dt>Data</dt><dd>PostgreSQL, MySQL, Oracle, MongoDB, Elasticsearch, Kafka, Apache NiFi, ArcSDE (GIS)</dd></div>
-      <div><dt>Infrastructure</dt><dd>Docker, Kubernetes (OpenShift), Helm, Git, GitHub Actions, GitLab CI/CD, Supabase, Serverless (Vercel)</dd></div>
-      <div><dt>AI</dt><dd>Claude Code, custom Skills, MCP servers, AI agents &amp; sub-agents, RAG</dd></div>
+      <div><dt>Backend &amp; data</dt><dd>FastAPI, PostgreSQL, Kafka, Elasticsearch, Apache NiFi</dd></div>
+      <div><dt>Infrastructure</dt><dd>Docker, Kubernetes (OpenShift), Helm, GitHub Actions</dd></div>
+      <div><dt>AI</dt><dd>Claude Code, MCP servers, AI agents, RAG</dd></div>
     </dl>
   </section>
 
   <section id="education" class="reveal" aria-labelledby="h-edu">
-    <h2 id="h-edu">Education</h2>
+    <h2 id="h-edu">Education<svg class="ul" viewBox="0 0 120 8" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5.5C26 2 52 7 80 4s30-1.500 38-.5"/></svg></h2>
     <ul class="edu">
-      <li><strong>Data Engineering Course, IDF Unit 8200</strong><span>2024</span></li>
-      <li><strong>B.Sc. Computer Science, College of Management</strong><span>Started, currently on hold</span></li>
-      <li><strong>Certified Software Technician</strong><span>Practical software engineering diploma</span></li>
+      <li>Data Engineering Course, IDF Unit 8200 <span>2024</span></li>
+      <li>B.Sc. Computer Science, College of Management <span>Started, currently on hold</span></li>
+      <li>Certified Software Technician</li>
     </ul>
-    <p class="langs">Hebrew (Native) · English (Professional) · French (Beginner)</p>
   </section>
 </main>
 
-<footer>
+<footer id="contact">
   <p class="foot-title">Get in touch</p>
-  <p><a href="mailto:menachem.cohen.dev@gmail.com">menachem.cohen.dev@gmail.com</a> · <a href="https://www.linkedin.com/in/menachem-cohen-b239b8315" rel="noopener">LinkedIn</a> · <a href="resume.pdf" download>Resume</a></p>
-  <p class="copy">&copy; 2026 Menachem Cohen</p>
+  <p><a href="mailto:menachem.cohen.dev@gmail.com">menachem.cohen.dev@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/menachem-cohen-b239b8315" rel="noopener">LinkedIn</a></p>
 </footer>
 
 <script>
 (function () {
+  var root = document.documentElement, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ink line: native scroll-driven animation, rAF fallback */
+  var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  var tick = false;
+  function prog() {
+    var m = root.scrollHeight - innerHeight;
+    root.style.setProperty('--p', m > 0 ? Math.min(1, Math.max(0, scrollY / m)).toFixed(4) : 0);
+    tick = false;
+  }
+  if (!native) {
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(prog); } }, { passive: true });
+    addEventListener('resize', prog);
+    prog();
+  }
+  /* scroll sound (Web Audio, synthesized, off by default) */
+  var btn = document.getElementById('snd'), ctx, noise, on = false, lastY = scrollY, acc = 0, lastT = 0;
+  function save(v) { try { localStorage.setItem('mc-sound', v ? '1' : '0'); } catch (e) {} }
+  function set(v) {
+    on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.title = v ? 'Sound on' : 'Sound off';
+  }
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return !!ctx; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    var d = noise.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function grain(v) {
+    if (!ctx || ctx.state !== 'running') return;
+    var t = ctx.currentTime, dur = 0.03 + Math.random() * 0.04, s = ctx.createBufferSource();
+    var f = ctx.createBiquadFilter(), g = ctx.createGain(), peak = 0.012 + 0.05 * Math.min(1, v / 2.5);
+    s.buffer = noise;
+    f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.value = 2200 + Math.random() * 2400 + 600 * Math.min(1, v / 2.5);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(ctx.destination);
+    s.start(t, Math.random() * 0.8, dur + 0.02);
+  }
+  if (btn) {
+    try { if (localStorage.getItem('mc-sound') === '1') {
+      set(true);
+      var arm = function () { removeEventListener('pointerdown', arm); removeEventListener('keydown', arm); removeEventListener('touchend', arm); if (on) init(); };
+      addEventListener('pointerdown', arm); addEventListener('keydown', arm); addEventListener('touchend', arm);
+    } } catch (e) {}
+    btn.addEventListener('click', function () {
+      if (on) { set(false); save(false); return; }
+      if (!init()) return;
+      set(true); save(true); lastY = scrollY; acc = 0;
+      grain(1.2);
+    });
+    addEventListener('scroll', function () {
+      var y = scrollY, now = performance.now();
+      acc += Math.abs(y - lastY); lastY = y;
+      if (!on || !ctx || now - lastT < 55) return;
+      var dt = Math.max(16, now - lastT || 55);
+      lastT = now;
+      var v = acc / dt; acc = 0;
+      if (v > 0.05) grain(v);
+    }, { passive: true });
+  }
+  /* reveal + hand-drawn underlines */
   var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('js');
+  if (!('IntersectionObserver' in window) || reduce) return;
+  root.classList.add('js');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
