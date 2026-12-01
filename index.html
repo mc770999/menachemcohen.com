@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menachem Cohen – Backend, Data & AI Engineer</title>
+<meta name="description" content="Menachem Cohen is a Backend, Data & AI Engineer with 3 years of data engineering in the IDF, building data pipelines, ingestion systems, geospatial backend platforms and full-stack applications.">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://menachemcohen.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menachem Cohen">
+<meta property="og:title" content="Menachem Cohen – Backend, Data & AI Engineer">
+<meta property="og:description" content="Data pipelines, geospatial backend platforms, full-stack apps and AI agent automation.">
+<meta property="og:url" content="https://menachemcohen.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b23a0a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3EMC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Menachem Cohen, home">MC</a>
+  <nav aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <p class="eyebrow">Netanya, Israel</p>
+    <h1>Menachem Cohen</h1>
+    <p class="role">Backend, Data &amp; AI Engineer</p>
+    <p class="lede">Three years of data engineering in the IDF, building data pipelines, ingestion systems, geospatial backend platforms and full-stack applications.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:menachem.cohen.dev@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/menachem-cohen-b239b8315" rel="noopener">LinkedIn</a>
+      <a class="btn" href="resume.pdf" download>Download resume</a>
+    </div>
+    <svg class="flow" viewBox="0 0 600 40" aria-hidden="true" focusable="false">
+      <path d="M0 20h150M170 20h180M370 20h180"/>
+      <circle cx="160" cy="20" r="6"/><circle cx="360" cy="20" r="6"/><circle cx="560" cy="20" r="6"/>
+    </svg>
+  </section>
+
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about"><span>01</span> About</h2>
+    <p class="prose">Backend &amp; Data Engineer experienced in stream processing (Kafka, NiFi), search (Elasticsearch) and microservices architecture over Kubernetes. I also build full-stack applications and multi-agent AI automation for my daily development.</p>
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp"><span>02</span> Experience</h2>
+
+    <article class="job">
+      <header>
+        <h3>Backend &amp; Data Engineer</h3>
+        <p class="meta">IDF (Unit 8200 School &amp; Unit 9900) · 2023 – 2027</p>
+      </header>
+      <ul>
+        <li>Designed and developed Python data pipelines and backend platforms for large-scale geospatial and intelligence data.</li>
+        <li>Built geospatial (GIS / ArcSDE) backend systems; designed APIs and microservices in Python/FastAPI over PostgreSQL, MongoDB and Oracle, with Kafka and Elasticsearch integration.</li>
+        <li>Built pipelines that ingest data with Kafka, Apache NiFi and Elasticsearch and process geographic data through a complex, multi-state workflow.</li>
+        <li>Deployed services on Kubernetes (OpenShift) and owned parts of the CI pipelines and Helm charts.</li>
+        <li>Removed hard-to-maintain microservices for a simpler architecture with clearer monitoring and traceability.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Full Stack Developer</h3>
+        <p class="meta">Hola Eats (Freelance, alongside IDF service) · 2026</p>
+      </header>
+      <ul>
+        <li>Developed a SaaS platform for hotels and restaurants, built to handle data at scale.</li>
+        <li>Designed the Supabase (PostgreSQL) schema, authentication and role-based access.</li>
+        <li>Built the admin / owner dashboard, the customer menu and ordering flow, and serverless API routes with Next.js on Vercel Functions.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <h2 id="h-proj"><span>03</span> Projects</h2>
+    <div class="cards">
+      <article class="card">
+        <p class="meta">2026 · Claude Code, MCP, GitHub Actions</p>
+        <h3>AI Agent Automation</h3>
+        <p>Switching between PR reviews and agents and fixing CI by hand slowed delivery, so I designed a multi-agent system that routes each GitHub PR review to the right Claude Code agent to answer or fix.</p>
+        <ul>
+          <li><strong>Self-healing CI:</strong> agents detect failures, decide if a human is needed, and fix, re-push and report the rest.</li>
+          <li><strong>Context-aware routing:</strong> review comments and CI failures go back to the agent that wrote the code, because it has the best context. My first version sent failures to an AI API, but the fixes lacked context, so I replaced it with a service on my own machine that the CI calls and that hands the failure to that agent.</li>
+          <li><strong>Security:</strong> agents run in an sbx Docker sandbox with only approved network paths open; secrets stay out of the agent's workspace and out of the model's context.</li>
+          <li><strong>Extensible:</strong> custom Skills and MCP (GitHub, browser, scheduling), used in my daily development.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="meta">2026 · Next.js, React, TypeScript, Supabase, Vercel</p>
+        <h3>Hola Eats SaaS</h3>
+        <p>A SaaS platform for hotels and restaurants.</p>
+        <ul>
+          <li><strong>Real-time:</strong> WebSocket features for live orders and kitchen screens, with multiple users on the same pages, driven by state machines.</li>
+          <li><strong>Serverless:</strong> API routes with Next.js on Vercel Functions.</li>
+          <li><strong>Caching:</strong> Next.js caching for repetitive data, cutting database wait time.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills"><span>04</span> Skills</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>TypeScript</li><li>SQL</li><li>C#</li><li>Node.js</li><li>HTML</li><li>CSS</li></ul></dd></div>
+      <div><dt>Frameworks</dt><dd><ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>FastAPI</li><li>Pydantic</li><li>asyncio</li><li>pandas</li><li>ASP.NET MVC</li></ul></dd></div>
+      <div><dt>Data</dt><dd><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li><li>MongoDB</li><li>Elasticsearch</li><li>Kafka</li><li>Apache NiFi</li><li>S3</li><li>ArcSDE (GIS)</li></ul></dd></div>
+      <div><dt>Infrastructure &amp; CI/CD</dt><dd><ul class="chips"><li>Docker</li><li>Kubernetes (OpenShift)</li><li>Helm</li><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>GitLab</li><li>GitLab CI/CD &amp; Runners</li><li>Supabase</li><li>Serverless (Vercel)</li></ul></dd></div>
+      <div><dt>AI</dt><dd><ul class="chips"><li>Claude Code</li><li>Custom Skills</li><li>MCP servers</li><li>AI agents &amp; sub-agents</li><li>RAG</li></ul></dd></div>
+    </dl>
+  </section>
+
+  <section id="education" aria-labelledby="h-edu">
+    <h2 id="h-edu"><span>05</span> Education</h2>
+    <ul class="edu">
+      <li><strong>Data Engineering Course, IDF Unit 8200</strong><span>2024</span></li>
+      <li><strong>B.Sc. Computer Science, College of Management</strong><span>Started, currently on hold</span></li>
+      <li><strong>Certified Software Technician</strong><span>Practical software engineering diploma</span></li>
+    </ul>
+    <p class="langs">Hebrew (Native) · English (Professional) · French (Beginner)</p>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-title">Get in touch</p>
+  <p><a href="mailto:menachem.cohen.dev@gmail.com">menachem.cohen.dev@gmail.com</a> · <a href="https://www.linkedin.com/in/menachem-cohen-b239b8315" rel="noopener">LinkedIn</a></p>
+  <p class="copy">&copy; 2026 Menachem Cohen</p>
+</footer>
+</body>
+</html>
