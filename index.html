@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Story+Script&family=Caveat+Brush&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="styles.css?v=97">
+<link rel="stylesheet" href="styles.css?v=98">
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
     <nav aria-label="Primary">
       <a href="resume.pdf" download>Resume</a>
       <a href="#contact">Contact</a>
-      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="sk" pathLength="1" d="M3.6 9.8c1.1-.2 2.3-.1 3.5-.3 1.6-1.3 3.1-2.6 4.8-3.9.3 4.1.2 8.2.1 12.6-1.6-1.2-3.2-2.6-4.9-3.9-1.2 0-2.4.1-3.6-.1-.2-1.5-.1-2.9.1-4.4z"/><path class="w sk" pathLength="1" d="M15.3 9.2c1.3 1.6 1.4 3.9.1 5.6M17.9 6.8c2.6 2.9 2.7 7.4.2 10.5"/><path class="x sk" pathLength="1" d="M15.8 9.7c1.6 1.4 3.2 3 4.9 4.7M20.6 9.4c-1.5 1.7-3.2 3.3-4.7 5.1"/></svg></button>
+      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="sk" pathLength="1" d="M4.6 9.2C5.6 9 6.7 9.2 7.8 9M7.6 8.8c.1 2.1.2 4.3.1 6.4M7.9 15.1c-1.2.1-2.5 0-3.7.1M4.3 15.4c-.2-2.1-.1-4.2 0-6.5M7.7 9.1c1.4-1.3 2.8-2.6 4.3-3.9.4 4.6.4 9.1.1 13.7-1.5-1.3-2.9-2.6-4.4-3.9"/><path class="w sk" pathLength="1" d="M14.6 9.7c1.1 1.4 1.2 3.4.1 4.8M16.9 7.7c2.3 2.5 2.4 6.3.2 8.9M19.2 5.7c3.2 3.6 3.3 9 .2 12.7"/><path class="x sk" pathLength="1" d="M15.2 9.5c1.7 1.5 3.4 3.2 5.1 5.1M20.4 9.2c-1.6 1.8-3.4 3.5-5 5.4"/></svg></button>
     </nav>
   </div>
 </header>
@@ -139,31 +139,50 @@
     addEventListener('resize', prog);
     prog();
   }
-  /* pencil scroll sound (Web Audio, synthesized, off by default) */
-  var btn = document.getElementById('snd'), ctx, noise, on = false, lastY = scrollY, acc = 0, lastT = 0;
+  /* pencil sound: a soft, continuous scratch that plays only while something on the page is being drawn */
+  var btn = document.getElementById('snd'), ctx, gain, filt, on = false;
+  var DRAW = { pen: 1, ink: 1, 'pen-write': 1, hl: 1 }, PROPS = { 'clip-path': 1, 'stroke-dashoffset': 1, 'background-size': 1 };
   function save(v) { try { localStorage.setItem('mc-sound', v ? '1' : '0'); } catch (e) {} }
-  function set(v) { on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.title = v ? 'Sound on' : 'Sound off'; }
+  function set(v) { on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.title = v ? 'Sound on' : 'Sound off'; if (!v && gain) gain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); }
   function init() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return !!ctx; }
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     ctx = new AC();
-    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-    var d = noise.getChannelData(0);
-    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) { last = 0.82 * last + 0.18 * (Math.random() * 2 - 1); d[i] = last * (0.6 + 0.4 * Math.random()); } // grainy paper texture
+    var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    filt = ctx.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 1700; filt.Q.value = 0.6;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200;
+    gain = ctx.createGain(); gain.gain.value = 0;
+    src.connect(filt); filt.connect(lp); lp.connect(gain); gain.connect(ctx.destination); src.start();
     return true;
   }
-  function grain(v) {
-    if (!ctx || ctx.state !== 'running') return;
-    var t = ctx.currentTime, dur = 0.03 + Math.random() * 0.04, s = ctx.createBufferSource();
-    var f = ctx.createBiquadFilter(), g = ctx.createGain(), peak = 0.012 + 0.05 * Math.min(1, v / 2.5);
-    s.buffer = noise;
-    f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.value = 2200 + Math.random() * 2400 + 600 * Math.min(1, v / 2.5);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peak, t + 0.005);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(ctx.destination);
-    s.start(t, Math.random() * 0.8, dur + 0.02);
+  /* how many drawing animations are really moving right now (not waiting for their delay, not finished) */
+  function drawing() {
+    if (!document.getAnimations) return 0;
+    var n = 0;
+    document.getAnimations().forEach(function (a) {
+      if (a.playState !== 'running') return;
+      var name = a.animationName || '', prop = a.transitionProperty || '';
+      if (!DRAW[name] && !PROPS[prop]) return;
+      var p = a.effect && a.effect.getComputedTiming().progress;
+      if (p !== null && p > 0 && p < 1) n++;
+    });
+    return n;
+  }
+  function loop() {
+    if (on && ctx && ctx.state === 'running') {
+      var n = drawing(), t = ctx.currentTime;
+      var level = n ? Math.min(0.11, 0.05 + 0.012 * n) * (0.65 + 0.35 * Math.random()) : 0;   // pencil pressure flutter
+      gain.gain.setTargetAtTime(level, t, n ? 0.03 : 0.06);
+      filt.frequency.setTargetAtTime(1400 + Math.random() * 900, t, 0.05);
+    }
+    setTimeout(loop, 60);
+  }
+  function replay() {
+    document.querySelectorAll('.hero path, .hero .l, .hero .kw, .hero .actions, .hero .loc, .hero mark').forEach(function (el) {
+      el.style.animation = 'none'; void el.getBoundingClientRect(); el.style.animation = '';
+    });
   }
   if (btn) {
     try { if (localStorage.getItem('mc-sound') === '1') {
@@ -174,30 +193,9 @@
     btn.addEventListener('click', function () {
       if (on) { set(false); save(false); return; }
       if (!init()) return;
-      set(true); save(true); lastY = scrollY; acc = 0; grain(1.2); if (scrollY < innerHeight) replay();
+      set(true); save(true); if (scrollY < innerHeight) replay();
     });
-    /* pen sound follows the drawing: scratch while any line, letter or marker is being drawn */
-    var active = 0, DRAW = { pen: 1, ink: 1, 'pen-write': 1, hl: 1, writeh: 1 }, PROPS = { 'clip-path': 1, 'stroke-dashoffset': 1, 'background-size': 1 };
-    function up(e) { if (DRAW[e.animationName] || PROPS[e.propertyName]) active++; }
-    function down(e) { if (DRAW[e.animationName] || PROPS[e.propertyName]) active = Math.max(0, active - 1); }
-    addEventListener('animationstart', up); addEventListener('animationend', down); addEventListener('animationcancel', down);
-    addEventListener('transitionstart', up); addEventListener('transitionend', down); addEventListener('transitioncancel', down);
-    setInterval(function () { if (on && active > 0) grain(0.8 + Math.random() * 1.2); }, 45);
-    /* turning sound on replays the hero drawing so you hear it */
-    function replay() {
-      active = 0;
-      document.querySelectorAll('.hero path, .hero .l, .hero .kw, .hero .actions, .hero .loc, .hero mark').forEach(function (el) {
-        el.style.animation = 'none'; void el.getBoundingClientRect(); el.style.animation = '';
-      });
-    }
-    addEventListener('scroll', function () {
-      var y = scrollY, now = performance.now();
-      acc += Math.abs(y - lastY); lastY = y;
-      if (!on || !ctx || now - lastT < 55) return;
-      var dt = Math.max(16, now - lastT || 55); lastT = now;
-      var v = acc / dt; acc = 0;
-      if (v > 0.05) grain(v);
-    }, { passive: true });
+    loop();
   }
   /* scroll chapters */
   var els = document.querySelectorAll('.reveal');
