@@ -5,7 +5,7 @@
   --hl-yellow:rgba(255,194,26,.55); --hl-mint:rgba(0,191,165,.35); --hl-pink:rgba(255,77,109,.30); --hl-blue:rgba(47,107,255,.25);
   --ink:var(--fg); --on-accent:#fff; --nav-bg:rgba(230,231,235,.82);
   --hand:"Caveat Brush","Segoe Print","Bradley Hand",cursive;
-  --script:"La Belle Aurore","Segoe Script",cursive;
+  --script:"Story Script","Segoe Script",cursive;
   --body-hand:"Patrick Hand","Segoe Print",cursive;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
   --gap:clamp(88px,12vw,140px); --line:32px;
