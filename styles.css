@@ -60,6 +60,7 @@ main,footer{max-width:1120px;margin:0 auto;padding:0 24px 0 clamp(40px,6vw,72px)
 /* Hero: the story's first page */
 .hero{min-height:calc(100vh - 56px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(24px,4vw,64px);padding:40px 0}
 h1{margin:0 0 0 -.05em;padding:0 .1em 0 .22em;font-family:var(--script);font-weight:400;font-size:clamp(60px,8.4vw,112px);line-height:1.15;color:var(--fg)}
+.kw{margin:6px 0 0;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--fg);opacity:.75}
 .role{margin-top:14px;font-family:var(--hand);font-size:clamp(28px,3.4vw,38px);line-height:1.2;color:var(--blue);font-weight:600}
 .lede{margin-top:32px;max-width:580px;font-size:clamp(19px,2vw,21px);line-height:var(--line)}
 .lede .l{display:block}
