@@ -123,8 +123,8 @@ footer{padding-top:var(--gap);padding-bottom:96px;font-size:17px}
   /* 2. role */
   .js .role{clip-path:inset(0 100% 0 0);animation:write 1s steps(26,end) 2.6s forwards}
   /* 3. portrait draws at the side */
-  .js .portrait .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 7s cubic-bezier(.45,0,.35,1) 2.4s forwards}
-  @keyframes pen{to{stroke-dashoffset:0}}
+  .js .portrait .draw{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:pen 7s cubic-bezier(.45,0,.35,1) 2.4s forwards}
+  @keyframes pen{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
   @keyframes pop{to{transform:scale(1)}}
   /* 4. summary: line by line, then the highlighter swipes */
   .js .lede .l{opacity:0;transform:translateY(10px);animation:up .7s ease forwards}
