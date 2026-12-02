@@ -43,13 +43,13 @@ p{margin:0}
 @keyframes ink{to{transform:scaleY(1)}}
 
 /* Top bar */
-.top{position:sticky;top:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.top{position:relative;z-index:50;background:transparent}
 .top-in{max-width:1120px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mark{color:var(--fg);font-weight:600;font-size:15px;white-space:nowrap}
 .mark:hover{text-decoration:none}
 .top nav{display:flex;align-items:center;gap:26px}
-.top nav a{color:var(--muted);font-size:14px}
-.top nav a:hover{color:var(--fg);text-decoration:none}
+.top nav a{font-family:var(--hand);font-weight:600;font-size:24px;color:var(--fg);text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:6px}
+.top nav a:hover{color:var(--blue);text-decoration-color:var(--pink)}
 .snd{appearance:none;background:none;border:0;margin:0 -8px 0 -10px;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer}
 .snd:hover{color:var(--fg)}
 .snd[aria-pressed=true]{color:var(--blue)}
@@ -167,3 +167,5 @@ footer{padding-top:var(--gap);padding-bottom:96px;font-size:17px}
   .top nav{gap:14px}
 }
 @media (max-width:420px){.btn{flex:1 1 140px;min-width:0;padding:0 16px}}
+
+.top-in{justify-content:flex-end}
