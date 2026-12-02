@@ -258,5 +258,6 @@ mark,mark.m,mark.p,mark.b{background-image:url("data:image/svg+xml,%3Csvg xmlns=
 /* hand-drawn speaker icon */
 .snd{width:44px;height:44px;margin:0 -6px 0 -4px;color:var(--fg)}
 .snd[aria-pressed=true]{color:var(--blue)}
-.snd .sk{stroke-dasharray:1 2;stroke-dashoffset:1;animation:pen .9s ease-in-out 1s forwards}
-.snd .w.sk,.snd .x.sk{animation-delay:1.7s}
+.snd .sk{stroke-dasharray:1 2;stroke-dashoffset:1;animation:pen 1.6s ease-in-out .3s forwards}
+.snd .w.sk,.snd .x.sk{animation-delay:1.6s}
+.snd svg{width:34px;height:34px}

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Story+Script&family=Caveat+Brush&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="styles.css?v=98">
+<link rel="stylesheet" href="styles.css?v=99">
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
     <nav aria-label="Primary">
       <a href="resume.pdf" download>Resume</a>
       <a href="#contact">Contact</a>
-      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="sk" pathLength="1" d="M4.6 9.2C5.6 9 6.7 9.2 7.8 9M7.6 8.8c.1 2.1.2 4.3.1 6.4M7.9 15.1c-1.2.1-2.5 0-3.7.1M4.3 15.4c-.2-2.1-.1-4.2 0-6.5M7.7 9.1c1.4-1.3 2.8-2.6 4.3-3.9.4 4.6.4 9.1.1 13.7-1.5-1.3-2.9-2.6-4.4-3.9"/><path class="w sk" pathLength="1" d="M14.6 9.7c1.1 1.4 1.2 3.4.1 4.8M16.9 7.7c2.3 2.5 2.4 6.3.2 8.9M19.2 5.7c3.2 3.6 3.3 9 .2 12.7"/><path class="x sk" pathLength="1" d="M15.2 9.5c1.7 1.5 3.4 3.2 5.1 5.1M20.4 9.2c-1.6 1.8-3.4 3.5-5 5.4"/></svg></button>
+      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="sk" pathLength="1" d="M3.9 9.4c1.3-.3 2.6-.1 3.9-.3l.2 6.1c-1.3.2-2.7 0-4 .2-.3-2-.2-4 .1-6.2M4.4 9.7c1-.1 2.1 0 3.1-.2M8.1 9.2c1.3-1.4 2.7-2.7 4.3-4 .5 4.7.4 9.3.1 13.9-1.5-1.4-3-2.7-4.6-3.9M8.6 9.6c1.1-1.1 2.3-2.1 3.5-3.1"/><path class="w sk" pathLength="1" d="M14.7 9.9c1 1.3 1.1 3 .2 4.4M17 7.9c2.1 2.4 2.2 5.9.3 8.4M19.3 5.8c3.1 3.5 3.2 8.6.4 12.4M19.6 6.3c2.6 3.3 2.6 7.9.3 11.3"/><path class="x sk" pathLength="1" d="M15.1 9.6c1.8 1.4 3.4 3.1 5.2 5.2M20.6 9.1c-1.7 1.9-3.4 3.6-5.2 5.6M15.4 10c1.5 1.3 3 2.8 4.5 4.6"/></svg></button>
     </nav>
   </div>
 </header>
@@ -139,45 +139,50 @@
     addEventListener('resize', prog);
     prog();
   }
-  /* pencil sound: a soft, continuous scratch that plays only while something on the page is being drawn */
-  var btn = document.getElementById('snd'), ctx, gain, filt, on = false;
-  var DRAW = { pen: 1, ink: 1, 'pen-write': 1, hl: 1 }, PROPS = { 'clip-path': 1, 'stroke-dashoffset': 1, 'background-size': 1 };
+  /* pencil sound: a real pencil recording (public domain, Wikimedia Commons "Pencil scratchings"),
+     heard only while something on the page is actually being drawn */
+  var btn = document.getElementById('snd'), ctx, gain, audio, on = false, idle = 0;
+  var DRAW = { pen: 1, ink: .65, 'pen-write': 1, hl: 1 }, PROPS = { 'clip-path': 1, 'stroke-dashoffset': 1, 'background-size': 1 };
   function save(v) { try { localStorage.setItem('mc-sound', v ? '1' : '0'); } catch (e) {} }
-  function set(v) { on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.title = v ? 'Sound on' : 'Sound off'; if (!v && gain) gain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); }
+  function set(v) {
+    on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.title = v ? 'Sound on' : 'Sound off';
+    if (!v && gain) { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03); }
+    btn.querySelectorAll('.sk').forEach(function (el) { el.style.animation = 'none'; void el.getBoundingClientRect(); el.style.animation = ''; });
+  }
   function init() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-    ctx = new AC();
-    var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
-    for (var i = 0; i < len; i++) { last = 0.82 * last + 0.18 * (Math.random() * 2 - 1); d[i] = last * (0.6 + 0.4 * Math.random()); } // grainy paper texture
-    var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-    filt = ctx.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 1700; filt.Q.value = 0.6;
-    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200;
+    ctx = new AC(); audio = new Audio('pencil.mp3'); audio.loop = true; audio.preload = 'auto';
     gain = ctx.createGain(); gain.gain.value = 0;
-    src.connect(filt); filt.connect(lp); lp.connect(gain); gain.connect(ctx.destination); src.start();
+    ctx.createMediaElementSource(audio).connect(gain); gain.connect(ctx.destination);
     return true;
   }
-  /* how many drawing animations are really moving right now (not waiting for their delay, not finished) */
+  /* is a stroke being drawn right now? (not waiting for its delay, not finished, not just fading in) */
   function drawing() {
     if (!document.getAnimations) return 0;
     var n = 0;
     document.getAnimations().forEach(function (a) {
       if (a.playState !== 'running') return;
-      var name = a.animationName || '', prop = a.transitionProperty || '';
-      if (!DRAW[name] && !PROPS[prop]) return;
+      var lim = DRAW[a.animationName || ''] || PROPS[a.transitionProperty || ''];
+      if (!lim) return;
       var p = a.effect && a.effect.getComputedTiming().progress;
-      if (p !== null && p > 0 && p < 1) n++;
+      if (p !== null && p > 0 && p < lim) n++;
     });
     return n;
   }
   function loop() {
-    if (on && ctx && ctx.state === 'running') {
+    if (on && ctx) {
       var n = drawing(), t = ctx.currentTime;
-      var level = n ? Math.min(0.11, 0.05 + 0.012 * n) * (0.65 + 0.35 * Math.random()) : 0;   // pencil pressure flutter
-      gain.gain.setTargetAtTime(level, t, n ? 0.03 : 0.06);
-      filt.frequency.setTargetAtTime(1400 + Math.random() * 900, t, 0.05);
+      if (n) {
+        idle = 0;
+        if (audio.paused) { audio.currentTime = Math.random() * 10; audio.play().catch(function () {}); }
+        gain.gain.setTargetAtTime(Math.min(1, 0.55 + 0.08 * n), t, 0.02);
+      } else {
+        gain.gain.setTargetAtTime(0, t, 0.02);
+        if (++idle > 8 && !audio.paused) audio.pause();
+      }
     }
-    setTimeout(loop, 60);
+    setTimeout(loop, 40);
   }
   function replay() {
     document.querySelectorAll('.hero path, .hero .l, .hero .kw, .hero .actions, .hero .loc, .hero mark').forEach(function (el) {
