@@ -71,9 +71,7 @@ mark.m{--hl:var(--hl-mint)} mark.p{--hl:var(--hl-pink)} mark.b{--hl:var(--hl-blu
 .btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-accent);box-shadow:3px 3px 0 var(--fg)}
 .loc{margin-top:22px;font-size:15px;color:var(--muted)}
 .portrait{width:100%;max-width:440px;justify-self:center;overflow:visible}
-.portrait path{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.portrait .blob{fill:var(--yellow);stroke:none;opacity:.9}
-.portrait .blob2{fill:var(--mint);stroke:none;opacity:.55}
+.portrait path{fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Sections */
 section:not(.hero){padding-top:var(--gap)}
@@ -122,9 +120,7 @@ footer{padding-top:var(--gap);padding-bottom:96px;font-size:17px}
   /* 2. role */
   .js .role{clip-path:inset(0 100% 0 0);animation:write 1s steps(26,end) 2.6s forwards}
   /* 3. portrait draws at the side */
-  .js .portrait .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 5.5s cubic-bezier(.4,0,.3,1) 2.4s forwards}
-  .js .portrait .blob,.js .portrait .blob2{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .8s cubic-bezier(.3,1.6,.5,1) forwards}
-  .js .portrait .blob{animation-delay:3.4s} .js .portrait .blob2{animation-delay:3.7s}
+  .js .portrait .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 7s cubic-bezier(.45,0,.35,1) 2.4s forwards}
   @keyframes pen{to{stroke-dashoffset:0}}
   @keyframes pop{to{transform:scale(1)}}
   /* 4. summary: line by line, then the highlighter swipes */
